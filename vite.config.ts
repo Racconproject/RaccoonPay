@@ -3,13 +3,11 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  base: '/RaccoonPay/', // <-- ESTA ES LA LÍNEA CLAVE PARA GITHUB PAGES
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      devtools: {
-        disableAuthorization: true, // <-- Añade esta línea
-      },
       manifest: {
         name: 'Facturación Viveres',
         short_name: 'Viveres',
