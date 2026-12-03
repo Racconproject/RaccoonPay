@@ -1,0 +1,254 @@
+/* ========================================= */
+/* --- VARIABLES DE COLOR (MODO CLARO) --- */
+/* ========================================= */
+:root {
+  --bg-body: #f5f5f5;
+  --bg-card: #ffffff;
+  --bg-highlight: #e0f2fe;
+  --bg-table-head: #fafafa;
+  
+  --text-main: #1a1a1a;
+  --text-muted: #4a4a4a;
+  
+  --border-color: #d1d5db;
+  --border-light: #eeeeee;
+  --primary: #0a7a6b;
+  
+  --input-bg: #ffffff;
+  --input-border: #cccccc;
+  --shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+
+  --fiado-bg: #fff9e6;
+  --warning-text: #b58100;
+  --abono-bg: #f4e6f7;
+  --abono-text: #7b1fa2;
+}
+
+/* ========================================= */
+/* --- VARIABLES DE COLOR (MODO OSCURO) --- */
+/* ========================================= */
+[data-theme="dark"] {
+  --bg-body: #121212;
+  --bg-card: #1e1e1e;
+  --bg-highlight: #2d3748;
+  --bg-table-head: #252525;
+  
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  
+  --border-color: #374151;
+  --border-light: #2d2d2d;
+  --primary: #10b981;
+  
+  --input-bg: #2d2d2d;
+  --input-border: #4b5563;
+  --shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+
+  --fiado-bg: #3f3412;
+  --warning-text: #fbbf24;
+  --abono-bg: #2e1a33;
+  --abono-text: #d8b4fe;
+}
+
+/* --- ESTILOS BASE --- */
+* { box-sizing: border-box; }
+body { 
+  margin: 0; 
+  font-family: system-ui, -apple-system, sans-serif; 
+  background: var(--bg-body); 
+  color: var(--text-main); 
+  transition: background-color 0.3s, color 0.3s;
+}
+.app { max-width: 900px; margin: 0 auto; padding: 1rem; }
+
+/* --- ENCABEZADO --- */
+.app-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1.5rem; padding: 1rem 1.5rem;
+  background-color: var(--bg-card); border-radius: 12px;
+  box-shadow: var(--shadow); border: 1px solid var(--border-color);
+  transition: background-color 0.3s;
+}
+.brand-container h1 { font-size: 1.6rem; margin: 0; color: var(--primary); font-weight: 800; letter-spacing: -0.5px; }
+
+.tasa-config {
+  display: flex; align-items: center; background-color: var(--bg-body);
+  padding: 0.6rem 1rem; border-radius: 8px; border: 1px solid var(--border-color);
+}
+.tasa-config label { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); margin-right: 0.5rem; }
+.tasa-config input { border: none; background: transparent; font-size: 1.1rem; font-weight: bold; color: var(--primary); width: 90px; text-align: right; outline: none; cursor: default; }
+
+.theme-toggle {
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  font-size: 1.2rem; padding: 0.5rem 0.8rem; border-radius: 8px;
+  cursor: pointer; transition: all 0.2s; color: var(--text-main);
+}
+.theme-toggle:hover { background: var(--bg-body); }
+
+/* --- PESTAÑAS --- */
+.nav-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+.nav-tabs button { border: none; background: none; font-size: 1.1rem; padding: 0.5rem 1rem; cursor: pointer; color: var(--text-muted); transition: all 0.2s; border-radius: 4px 4px 0 0; }
+.nav-tabs button:hover { background: var(--bg-table-head); color: var(--text-main); }
+.nav-tabs button.active { font-weight: bold; color: var(--primary); border-bottom: 3px solid var(--primary); margin-bottom: -0.5rem; background: var(--bg-card); }
+
+/* --- BOTONES GENERALES Y BÚSQUEDA --- */
+.toolbar { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.toolbar input { flex: 1; padding: .6rem; font-size: 1rem; border: 1px solid var(--input-border); border-radius: 6px; background: var(--input-bg); color: var(--text-main); }
+button { padding: .55rem .9rem; font-size: .95rem; cursor: pointer; border: 1px solid var(--input-border); background: var(--bg-card); color: var(--text-main); border-radius: 6px; transition: background 0.2s; }
+button:hover { background: var(--bg-body); }
+
+/* --- TABLAS --- */
+.tabla { width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); }
+.tabla th, .tabla td { padding: .75rem; border-bottom: 1px solid var(--border-light); font-size: .95rem; color: var(--text-main); }
+.tabla th { background: var(--bg-table-head); font-weight: 600; color: var(--text-muted); }
+.tabla tr:last-child td { border-bottom: none; }
+
+/* FILAS ESPECIALES DEL HISTORIAL */
+.row-fiado { background-color: var(--fiado-bg) !important; border-left: 4px solid var(--warning-text) !important; }
+.row-abono { background-color: var(--abono-bg) !important; border-left: 4px solid var(--abono-text) !important; }
+
+/* --- FORMULARIOS --- */
+.form-producto { background: var(--bg-card); padding: 1.2rem; border-radius: 8px; margin-bottom: 1rem; display: grid; gap: .8rem; border: 1px solid var(--border-color); box-shadow: var(--shadow); }
+.form-producto label { display: grid; gap: .3rem; font-size: .9rem; font-weight: 500; color: var(--text-main); }
+.form-producto input { padding: .6rem; font-size: 1rem; border: 1px solid var(--input-border); border-radius: 4px; background: var(--input-bg); color: var(--text-main); }
+.form-producto .acciones { display: flex; gap: .5rem; margin-top: 0.5rem; }
+.error { color: #ef4444; margin: 0; font-weight: bold; background: rgba(239, 68, 68, 0.1); padding: 0.5rem; border-radius: 4px; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* --- BUSCADOR DESPLEGABLE --- */
+.dropdown-busqueda { 
+  position: absolute; top: 100%; left: 0; right: 0; 
+  background: var(--bg-card); border: 1px solid var(--border-color); 
+  border-radius: 0 0 6px 6px; max-height: 200px; overflow-y: auto; 
+  z-index: 10; box-shadow: var(--shadow); color: var(--text-main); 
+}
+.dropdown-item { padding: 0.8rem; border-bottom: 1px solid var(--border-light); cursor: pointer; color: var(--text-main); }
+.dropdown-item:hover { background: var(--bg-highlight); }
+
+/* --- BANDEJA DE VENTA --- */
+.lista-seleccionados { background: var(--bg-card); padding: 1.2rem; border-radius: 8px; box-shadow: var(--shadow); margin-top: 1rem; color: var(--text-main); }
+.lista-seleccionados h3 { margin-top: 0; margin-bottom: 1rem; }
+
+/* --- UTILIDADES --- */
+.text-center { text-align: center !important; }
+.text-right { text-align: right !important; }
+.fila-clickeable { cursor: pointer; transition: background-color 0.2s; }
+.fila-clickeable:hover { filter: brightness(0.95); }
+
+/* --- TRANSICIÓN DE PESTAÑAS --- */
+.tab-transition { animation: slideFadeIn 0.35s ease-out forwards; }
+@keyframes slideFadeIn {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================= */
+/* --- DISEÑO RESPONSIVO (MÓVILES) --- */
+/* ========================================= */
+@media (max-width: 768px) {
+  .app { padding: 0.5rem; }
+  body { font-size: 15px; }
+  
+  .app-header { flex-direction: column; align-items: stretch; gap: 1rem; padding: 1rem; text-align: center; }
+  .brand-container { justify-content: center; }
+  .tasa-config { justify-content: space-between; }
+  
+  .nav-tabs { overflow-x: auto; white-space: nowrap; padding-bottom: 0.5rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tabs button { flex: 0 0 auto; padding: 0.6rem 1rem; }
+
+  .tabla { display: block; overflow-x: auto; white-space: nowrap; }
+  .tabla th, .tabla td { padding: 0.6rem; }
+
+  input, select, button { font-size: 16px !important; padding: 0.8rem !important; }
+  .toolbar { flex-direction: column; }
+
+  .form-grid { grid-template-columns: 1fr; gap: 0.8rem; }
+  
+  .lista-seleccionados > div[style*="display: flex"] { flex-direction: column; gap: 1rem; text-align: center; }
+  .lista-seleccionados > div[style*="display: flex"] > div { width: 100%; justify-content: center; }
+}
+
+/* ========================================= */
+/* --- TOASTS (NOTIFICACIONES) Y MODALES --- */
+/* ========================================= */
+
+/* Notificaciones flotantes */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  padding: 12px 24px;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  animation: toastSlideIn 0.3s ease-out forwards;
+}
+
+.toast.success { background-color: #10b981; }
+.toast.error { background-color: #ef4444; }
+.toast.info { background-color: #3b82f6; }
+
+@keyframes toastSlideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Ventana de Confirmación */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9998;
+}
+
+.modal-content {
+  background: var(--bg-card);
+  padding: 24px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  border: 1px solid var(--border-color);
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  color: var(--text-main);
+  font-size: 1.4rem;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  justify-content: center;
+}
+
+.modal-buttons button {
+  flex: 1;
+  padding: 12px;
+  font-weight: bold;
+}
+
+.modal-buttons .btn-confirm {
+  background: var(--primary);
+  color: white;
+  border: none;
+}
+.modal-buttons .btn-confirm:hover {
+  background: var(--primary-hover);
+}
